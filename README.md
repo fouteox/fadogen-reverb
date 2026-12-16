@@ -11,6 +11,16 @@ runtime packages, once a release is a week old. The cooldown policy in
 week, transitive packages included, and needs Composer 2.11 or later. Major
 updates open individual pull requests. Changes are validated before merging.
 
+The cooldown also holds back a release that fixes a security advisory, including
+a Dependabot security update, since Dependabot resolves through the same policy.
+When `composer audit` reports an advisory, update only the affected packages with
+the cooldown lifted for that one command, for example:
+
+```sh
+COMPOSER_POLICY_COOLDOWN_PERIOD=0 composer update 'symfony/*' --no-install
+composer audit --locked
+```
+
 The packaging workflow in [fouteox/fadogen-binaries](https://github.com/fouteox/fadogen-binaries)
 downloads an immutable revision of this repository and runs `composer install`
 against that lockfile. It qualifies the final archive, publishes it and updates
