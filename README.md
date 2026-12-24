@@ -1,7 +1,7 @@
 # Fadogen Reverb
 
 The Laravel application used by Fadogen's local Reverb service. It requires PHP
-8.4 or later. Composer resolves dependencies against PHP 8.4 so updates remain
+8.3 or later. Composer resolves dependencies against PHP 8.3 so updates remain
 compatible with the minimum supported interpreter.
 
 This repository owns the application and its committed `composer.lock`.
